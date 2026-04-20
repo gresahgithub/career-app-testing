@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; background-color: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem;">
+    <h1 style="margin-bottom: 0.5rem;">Apply for {{ job.title }}</h1>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">at {{ job.company }} in {{ job.location }}</p>
+    
+    {% if error %}
+    <div class="alert alert-error">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <form action="/apply/{{ job.id }}" method="post">
+        <div class="form-group">
+            <label class="form-label" for="applicant_name">Full Name</label>
+            <input type="text" id="applicant_name" name="applicant_name" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="applicant_email">Email Address</label>
+            <input type="email" id="applicant_email" name="applicant_email" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="resume_text">Resume / Cover Letter</label>
+            <textarea id="resume_text" name="resume_text" class="form-control" rows="8" required placeholder="Paste your resume or cover letter here..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+    </form>
+</div>
+{% endblock %}
